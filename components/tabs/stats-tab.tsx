@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 
 export function StatsTab({ stats }: { stats: DashboardStats }) {
   const summaryItems = [
+    { label: "Total pushups", value: stats.totalPushups },
     { label: "Today", value: stats.todayTotal },
     { label: "This week", value: stats.weeklyTotal },
     { label: "This month", value: stats.monthlyTotal },

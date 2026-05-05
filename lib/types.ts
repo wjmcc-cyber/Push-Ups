@@ -24,6 +24,7 @@ export type DaySummary = {
 };
 
 export type DashboardStats = {
+  totalPushups: number;
   todayTotal: number;
   weeklyTotal: number;
   monthlyTotal: number;

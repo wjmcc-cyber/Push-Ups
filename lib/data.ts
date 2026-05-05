@@ -50,6 +50,7 @@ function buildStats(allDays: DaySummary[], todayKey: string): DashboardStats {
   const bestDay = [...allDays].sort((a, b) => b.total - a.total)[0] ?? null;
 
   return {
+    totalPushups: allDays.reduce((sum, day) => sum + day.total, 0),
     todayTotal,
     weeklyTotal: week.reduce((sum, day) => sum + day.total, 0),
     monthlyTotal: month.reduce((sum, day) => sum + day.total, 0),
