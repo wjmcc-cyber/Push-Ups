@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  name          String?
+  email         String         @unique
+  image         String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  pushupRecords PushupRecord[]
+  pushupEntries PushupEntry[]
+  appSettings   AppSettings?
+}
+
+model PushupRecord {
+  id        String   @id @default(cuid())
+  userId    String
+  dateKey   String
+  pushups   Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, dateKey])
+  @@index([userId, dateKey])
+}
+
+model PushupEntry {
+  id        String   @id @default(cuid())
+  userId    String
+  dateKey   String
+  amount    Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, dateKey, createdAt])
+}
+
+model AppSettings {
+  userId            String   @id
+  remindersEnabled  Boolean  @default(false)
+  reminderTime      String   @default("20:00")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
